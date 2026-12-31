@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FBF5C6;
+  --purple: #6D28D9;
+  --ink: #2E1065;
+  --on-purple: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --cream: #1F1433; --purple: #C4A4FF; --ink: #F3EAFF; --on-purple: #1F1433; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+
+.top h1 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(56px, 11vw, 118px);
+  line-height: .92;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--purple);
+  padding: 44px 16px 40px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 36px 32px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+.item { display: flex; align-items: center; gap: 16px; }
+.thumb {
+  flex: 0 0 128px;
+  height: 128px;
+  border-radius: 18px;
+  background: #FBF5C6;
+  overflow: hidden;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.info { min-width: 0; }
+.info h2 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+.info p { font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+.price { font-weight: 700; font-size: 18px; color: var(--purple); margin-bottom: 10px; }
+.view {
+  font: 600 13px Poppins, system-ui, sans-serif;
+  background: var(--purple);
+  color: var(--on-purple);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.view:hover { filter: brightness(.92); }
+button:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+footer {
+  text-align: center;
+  color: var(--purple);
+  font-size: 13px;
+  padding: 0 16px 44px;
+}
+
+[hidden] { display: none !important; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 16, 101, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.letter {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow: auto;
+  background: #FFFDF5 repeating-linear-gradient(transparent 0 31px, #E9DDFB 31px 32px);
+  color: #2E1065;
+  border-top: 8px solid #6D28D9;
+  border-radius: 6px;
+  padding: 40px 34px 34px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 32px;
+}
+.letter h3 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #6D28D9;
+  margin: 0 0 6px;
+}
+.letter .sign { margin-top: 14px; font-style: italic; }
+.close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: #6D28D9;
+  cursor: pointer;
+  padding: 6px;
+}
+@media (max-width: 380px) {
+  .thumb { flex-basis: 104px; height: 104px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Items Menu</h1>
+</header>
+
+<main class="menu">
+  <article class="item">
+    <div class="thumb"><img src="Bread.jpg" alt="Mini loaves"></div>
+    <div class="info">
+      <h2>Mini Loaves</h2>
+      <p>Soft, moist mini loaves with a golden-brown crust.</p>
+      <div class="price">R84</div>
+      <button class="view" data-id="loaves">View details</button>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="thumb"><img src="Flower.jpg" alt="Pink and cream lily bouquet"></div>
+    <div class="info">
+      <h2>Lily Bouquet</h2>
+      <p>Pink and cream lilies tied with a white lace ribbon.</p>
+      <div class="price">Priceless</div>
+      <button class="view" data-id="lily">View details</button>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="thumb"><img src="Cake.jpg" alt="Cupcake with pink frosting"></div>
+    <div class="info">
+      <h2>Cupcakes</h2>
+      <p>Vanilla cupcakes topped with pink frosting, sprinkles and a cherry.</p>
+      <div class="price">R75</div>
+      <button class="view" data-id="cupcakes">View details</button>
+    </div>
+  </article>
+</main>
+
+<footer>Made fresh every day</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="letter" role="dialog" aria-modal="true" aria-labelledby="l-title">
+    <button class="close" id="close" aria-label="Close letter">&times;</button>
+    <h3 id="l-title"></h3>
+    <p id="l-dear"></p>
+    <div id="l-body"></div>
+    <p class="sign" id="l-sign"></p>
+  </div>
+</div>
+
+<script>
+const LETTERS = {
+  loaves: {
+    title: "Mini Loaves",
+    dear: "",
+    paras: [
+      `I don't know anything about baking a banana bread. Come back another time, maybe there'll be something.`
+    ],
+    sign: ""
+  },
+  lily: {
+    title: "Lily Bouquet",
+    dear: "Dear miss",
+    paras: [
+      `Im writing this for the 3rd time I believe because im not finding the perfect words`,
+      `But I just wanted to let you know that knowing you was one of the best things to happen to me this year, my year wasn't the best but I'm glad I got to know you and I do wish to know you more in the next coming years too.`,
+      `There's a lot of things I could write here but I don't wanna make this too long to read.`,
+      `so you should just know that i like how talking to you doesn't have to feel forced.`,
+      `I also like how your voice sounds, most of the time I have to play your notes twice because the first time I wasn't listening to what you were saying im just listening to the sound of your voice, I really get excited when you send voice notes and pictures (more than "like" actually)`,
+      `I don't wanna talk about your looks because it'll make this longer than it has to be. But I do really find you beautiful mam and i do see your beauty beyond physical attraction.`,
+      `I really wish that you have a beautiful year ahead and you can actually get the things you want this (not in "5 years time")`,
+      `And also I wish I'll still be a part of your life🫠 And i hope it's in God's plan's too`,
+      `This is getting too long now😭and the first letter I wanted to write you was a request to call you "my lady" sometimes but you asked why so ndobva khazwo😂`
+    ],
+    sign: ""
+  },
+  cupcakes: {
+    title: "Cupcakes",
+    dear: "",
+    paras: [
+      `I don't know anything about baking cupcakes. Come back another time, maybe there'll be something.`
+    ],
+    sign: ""
+  }
+};
+
+const ov = document.getElementById('overlay');
+const closeBtn = document.getElementById('close');
+let opener = null;
+
+function openLetter(id, btn) {
+  const d = LETTERS[id];
+  opener = btn;
+  document.getElementById('l-title').textContent = d.title;
+  document.getElementById('l-dear').textContent = d.dear;
+  const body = document.getElementById('l-body');
+  body.replaceChildren(...d.paras.map(t => {
+    const p = document.createElement('p');
+    p.textContent = t;
+    return p;
+  }));
+  document.getElementById('l-sign').textContent = d.sign;
+  ov.hidden = false;
+  closeBtn.focus();
+}
+
+function closeLetter() {
+  ov.hidden = true;
+  if (opener) opener.focus();
+}
+
+document.querySelectorAll('.view').forEach(b =>
+  b.addEventListener('click', () => openLetter(b.dataset.id, b)));
+closeBtn.addEventListener('click', closeLetter);
+ov.addEventListener('click', e => { if (e.target === ov) closeLetter(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !ov.hidden) closeLetter();
+});
+</script>
+</body>
+</html>
